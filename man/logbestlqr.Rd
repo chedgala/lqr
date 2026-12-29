@@ -1,10 +1,16 @@
-\name{Log.best.lqr}
+\name{logit.best.lqr}
+\alias{logit.best.lqr}
 \alias{Log.best.lqr}
 \title{Best Fit in Robust Logistic Linear Quantile Regression}
 \description{
-Performs the logistic transformation in Galarza et al. (2020) for a bounded response in \eqn{(a, b)} and selects the best-fitting error distribution among Normal, Student's t, Laplace, Slash, and Contaminated Normal using Jacobian-adjusted information criteria on the original scale.
+Performs the logistic transformation in Galarza, Zhang and Lachos (2020) for a bounded response in \eqn{(a, b)} and selects the best-fitting error distribution among Normal, Student's t, Laplace, Slash, and Contaminated Normal using Jacobian-adjusted information criteria on the original scale. \code{Log.best.lqr()} is retained as a backward-compatible alias for \code{logit.best.lqr()}.
 }
 \usage{
+logit.best.lqr(formula, data = NULL, subset = NULL,
+               p = 0.5, a = 0, b = 1, epsilon = 0.001,
+               precision = 1e-6, criterion = "AIC",
+               max.iter = 500, plot = TRUE, silent = FALSE)
+
 Log.best.lqr(formula, data = NULL, subset = NULL,
              p = 0.5, a = 0, b = 1, epsilon = 0.001,
              precision = 1e-6, criterion = "AIC",
@@ -25,7 +31,7 @@ Log.best.lqr(formula, data = NULL, subset = NULL,
   \item{silent}{logical; if \code{TRUE}, suppresses console output (default \code{FALSE}).}
 }
 \value{
-An invisible object of class \code{c("lqr", "qr")} for the best-fitting model on the original bounded scale (with the full 4x5 comparison matrix in \code{attr(fit, "comparison")}). See \code{\link{Log.lqr}} and \code{\link{lqr-methods}}.
+An invisible object of class \code{c("lqr", "qr")} for the best-fitting model on the original bounded scale (with the full 4x5 comparison matrix in \code{attr(fit, "comparison")}). See \code{\link{logit.lqr}} and \code{\link{lqr-methods}}.
 }
 \author{Christian E. Galarza <\email{cgalarza88@gmail.com}>, Luis Benites <\email{lbenitess@pucp.edu.pe}> and
 Victor H. Lachos <\email{hlachos@uconn.edu}>
@@ -38,7 +44,7 @@ Galarza, C. E., Zhang, P. and Lachos, V. H. (2020). Logistic Quantile Regression
 \examples{
 \donttest{
 data(resistance)
-res <- Log.best.lqr(score ~ type, data = resistance, a = 0, b = 4, plot = FALSE)
+res <- logit.best.lqr(score ~ type, data = resistance, a = 0, b = 4, plot = FALSE)
 summary(res)
 }
 }
@@ -47,4 +53,4 @@ summary(res)
 \keyword{quantile}
 \keyword{regression}
 \keyword{skew}
-\seealso{\code{\link{Log.lqr}}, \code{\link{best.lqr}}, \code{\link{dSKD}}, \code{\link{lqr-methods}}}
+\seealso{\code{\link{logit.lqr}}, \code{\link{best.lqr}}, \code{\link{dSKD}}, \code{\link{lqr-methods}}}

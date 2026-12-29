@@ -1,10 +1,17 @@
-\name{Log.lqr}
+\name{logit.lqr}
+\alias{logit.lqr}
 \alias{Log.lqr}
 \title{Robust Logistic Linear Quantile Regression}
 \description{
-It performs the logistic transformation in Galarza et al. (2020) for estimating quantiles of a bounded response in \eqn{(a, b)}. Log-likelihood and information criteria include the exact change-of-variables Jacobian so they are on the original response scale.
+It performs the logistic transformation in Galarza, Zhang and Lachos (2020) for estimating quantiles of a bounded response in \eqn{(a, b)}. \code{Log.lqr()} is retained as a backward-compatible alias for \code{logit.lqr()}. Log-likelihood and information criteria include the exact change-of-variables Jacobian so they are on the original response scale.
 }
 \usage{
+logit.lqr(formula, data = NULL, subset = NULL,
+          p = 0.5, a = 0, b = 1, dist = "normal",
+          nu = NULL, gamma = NULL, precision = 1e-6,
+          epsilon = 0.001, CI = 0.95, silent = FALSE,
+          max.iter = 500)
+
 Log.lqr(formula, data = NULL, subset = NULL,
         p = 0.5, a = 0, b = 1, dist = "normal",
         nu = NULL, gamma = NULL, precision = 1e-6,
@@ -41,7 +48,7 @@ Galarza, C. E., Zhang, P. and Lachos, V. H. (2020). Logistic Quantile Regression
 \examples{
 \donttest{
 data(resistance)
-res <- Log.lqr(score ~ type, data = resistance, a = 0, b = 4, dist = "t", silent = TRUE)
+res <- logit.lqr(score ~ type, data = resistance, a = 0, b = 4, dist = "t", silent = TRUE)
 summary(res)
 exp(coef(res)[2])
 }
@@ -51,4 +58,4 @@ exp(coef(res)[2])
 \keyword{quantile}
 \keyword{regression}
 \keyword{skew}
-\seealso{\code{\link{Log.best.lqr}}, \code{\link{lqr}}, \code{\link{dSKD}}, \code{\link{lqr-methods}}}
+\seealso{\code{\link{logit.best.lqr}}, \code{\link{lqr}}, \code{\link{dSKD}}, \code{\link{lqr-methods}}}

@@ -68,7 +68,27 @@ test_that("subset works with both string and logical vector, NA checks work", {
   f_log <- lqr(BMI ~ LBM, data = ais, subset = ais$Sex == 1, dist = "normal", silent = TRUE)
   expect_equal(f_str$beta, f_log$beta, tolerance = 1e-10)
 
+  # Input validation
   bad_y <- ais$BMI[1:20]; bad_y[3] <- NA
   bad_x <- ais$LBM[1:20]
   expect_error(lqr(bad_y ~ bad_x, silent = TRUE), "NA")
+})
+
+test_that("lowercase API aliases match legacy capitalized functions identically", {
+  data(resistance)
+  sub <- resistance[1:35, ]
+  f_new <- logit.lqr(score ~ type, data = sub, a = 0, b = 4, dist = "normal", silent = TRUE)
+  f_old <- Log.lqr(score ~ type, data = sub, a = 0, b = 4, dist = "normal", silent = TRUE)
+  expect_equal(f_new$beta, f_old$beta, tolerance = 1e-12)
+  expect_equal(f_new$loglik, f_old$loglik, tolerance = 1e-12)
+
+  b_new <- logit.best.lqr(score ~ type, data = sub, a = 0, b = 4, plot = FALSE, silent = TRUE)
+  b_old <- Log.best.lqr(score ~ type, data = sub, a = 0, b = 4, plot = FALSE, silent = TRUE)
+  expect_equal(b_new$beta, b_old$beta, tolerance = 1e-12)
+  expect_equal(b_new$loglik, b_old$loglik, tolerance = 1e-12)
+
+  expect_identical(egig(lambda = 10, chi = 1, psi = 1, func = "x"),
+                   Egig(lambda = 10, chi = 1, psi = 1, func = "x"))
+  expect_identical(egig(lambda = 0.5, chi = 2, psi = 0.5, func = "1/x"),
+                   Egig(lambda = 0.5, chi = 2, psi = 0.5, func = "1/x"))
 })

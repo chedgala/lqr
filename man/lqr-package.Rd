@@ -31,6 +31,6 @@ Galarza, C., Lachos, V. H., Cabral, C. R. B., & Castro, C. L. (2017). Robust qua
 \keyword{skewed}
 \seealso{
 \code{\link{SKD}}, \code{\link{lqr}}, \code{\link{best.lqr}},
-\code{\link{Log.lqr}}, \code{\link{Log.best.lqr}}, \code{\link{cens.lqr}},
-\code{\link{lqr-methods}}, \code{\link{ais}}, \code{\link{resistance}}
+\code{\link{logit.lqr}}, \code{\link{logit.best.lqr}}, \code{\link{cens.lqr}},
+\code{\link{egig}}, \code{\link{lqr-methods}}, \code{\link{ais}}, \code{\link{resistance}}
 }

@@ -1,6 +1,6 @@
-export(cens.lqr, Log.lqr, Log.best.lqr, lqr, best.lqr,
-       dtrunc, dSKD, ptrunc, pSKD, qtrunc, qSKD, rtrunc, rSKD,
-       extrunc, vartrunc, Egig)
+export(cens.lqr, logit.lqr, logit.best.lqr, Log.lqr, Log.best.lqr,
+       lqr, best.lqr, dtrunc, dSKD, ptrunc, pSKD, qtrunc, qSKD,
+       rtrunc, rSKD, extrunc, vartrunc, egig, Egig)
 
 S3method(print, lqr)
 S3method(summary, lqr)

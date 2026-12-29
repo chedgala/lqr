@@ -2,7 +2,7 @@
 
 `lqr` fits robust linear quantile regression models using a flexible family of zero-quantile **Skew Family Distributions (SKD)** for the error term, including skewed versions of the **Normal**, **Student's t**, **Laplace**, **Slash**, and **Contaminated Normal** distributions (Galarza et al., 2017). It also supports:
 
-- **Logistic quantile regression** (`Log.lqr()`, `Log.best.lqr()`) for bounded responses in $(a, b)$ (Galarza et al., 2020).
+- **Logistic quantile regression** (`logit.lqr()`, `logit.best.lqr()`; aliases `Log.lqr()`, `Log.best.lqr()`) for bounded responses in $(a, b)$ (Galarza et al., 2020).
 - **Censored & missing skew-t quantile regression** (`cens.lqr()`) handling left-, right-, and interval-censored observations simultaneously (Galarza et al., 2021).
 - **Automatic distribution selection** (`best.lqr()`, `Log.best.lqr()`) via `AIC`, `BIC`, `HQ`, or `loglik`.
 - **Standard S3 methods:** `print()`, `summary()`, `coef()`, `fitted()`, `residuals()`, `logLik()`, `AIC()`, `BIC()`, `extractAIC()`, `nobs()`, and `predict(..., newdata = ...)`.
@@ -50,8 +50,8 @@ coef(fits)
 data(resistance)
 
 # Response 'score' is bounded in [0, 4]
-fit_log <- Log.lqr(score ~ poly(dose, 2) + type, data = resistance,
-                   p = 0.5, a = 0, b = 4, dist = "t", silent = TRUE)
+fit_log <- logit.lqr(score ~ poly(dose, 2) + type, data = resistance,
+                     p = 0.5, a = 0, b = 4, dist = "t", silent = TRUE)
 
 # Predictions are automatically transformed back to (0, 4)
 range(fitted(fit_log))

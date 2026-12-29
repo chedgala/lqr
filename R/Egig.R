@@ -17,7 +17,7 @@
   return(res)
 }
 
-"Egig" <- function(lambda, chi, psi, func = c("x", "logx", "1/x", "var"))
+"egig" <- function(lambda, chi, psi, func = c("x", "logx", "1/x", "var"))
 {
   chi.eps <- .Machine$double.eps
   
@@ -127,3 +127,5 @@
     
   }
 }
+
+Egig <- egig

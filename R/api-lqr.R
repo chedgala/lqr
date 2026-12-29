@@ -285,11 +285,11 @@ best.lqr <- function(formula, data = NULL, subset = NULL,
   invisible(obj)
 }
 
-Log.lqr <- function(formula, data = NULL, subset = NULL,
-                    p = 0.5, a = 0, b = 1, dist = "normal",
-                    nu = NULL, gamma = NULL, precision = 1e-6,
-                    epsilon = 0.001, CI = 0.95, silent = FALSE,
-                    max.iter = 500) {
+logit.lqr <- function(formula, data = NULL, subset = NULL,
+                      p = 0.5, a = 0, b = 1, dist = "normal",
+                      nu = NULL, gamma = NULL, precision = 1e-6,
+                      epsilon = 0.001, CI = 0.95, silent = FALSE,
+                      max.iter = 500) {
   cl <- match.call()
   xy <- get_xy(formula0 = formula, data0 = data, subset0 = subset)
   tr <- .logit_transform(xy$y, a = a, b = b, epsilon = epsilon)
@@ -361,10 +361,12 @@ Log.lqr <- function(formula, data = NULL, subset = NULL,
   invisible(obj_list)
 }
 
-Log.best.lqr <- function(formula, data = NULL, subset = NULL,
-                         p = 0.5, a = 0, b = 1, epsilon = 0.001,
-                         precision = 1e-6, criterion = "AIC",
-                         max.iter = 500, plot = TRUE, silent = FALSE) {
+Log.lqr <- logit.lqr
+
+logit.best.lqr <- function(formula, data = NULL, subset = NULL,
+                           p = 0.5, a = 0, b = 1, epsilon = 0.001,
+                           precision = 1e-6, criterion = "AIC",
+                           max.iter = 500, plot = TRUE, silent = FALSE) {
   cl <- match.call()
   criterion <- .validate_criterion(criterion)
   xy <- get_xy(formula0 = formula, data0 = data, subset0 = subset)
@@ -473,3 +475,5 @@ Log.best.lqr <- function(formula, data = NULL, subset = NULL,
                            logistic = log_meta, best_table = RES)
   invisible(obj)
 }
+
+Log.best.lqr <- logit.best.lqr

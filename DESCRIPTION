@@ -25,10 +25,10 @@ Description: It fits a robust linear quantile regression model using a new
     and censored observations can be handled as well. This family of
     distribution includes skewed versions of the Normal, Student's t, Laplace,
     Slash and Contaminated Normal distribution. It also performs logistic
-    quantile regression for bounded responses as shown in Galarza et al.
-    (2020) <doi:10.1007/s13571-020-00231-0> and censored skew-t quantile
-    regression as in Galarza et al. (2021) <doi:10.1002/sta4.379>. It
-    provides estimates and full inference, as well as envelope plots for
+    quantile regression for bounded responses as shown in Galarza, Zhang and
+    Lachos (2020) <doi:10.1007/s13571-020-00231-0> and censored skew-t
+    quantile regression as in Galarza, Lachos and Bourguignon (2021)
+    <doi:10.1002/sta4.379>. It provides estimates and full inference, as well as envelope plots for
     assessing the fit and confidence bands when several quantiles are
     provided simultaneously.
 License: GPL (>= 2)

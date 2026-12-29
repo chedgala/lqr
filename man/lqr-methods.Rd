@@ -13,7 +13,7 @@
 \alias{predict.lqr}
 \title{S3 Methods for \code{lqr} Objects}
 \description{
-Standard S3 extractor, summary, information-criterion, and prediction methods for fitted objects of class \code{"lqr"} (and multi-quantile \code{"lqr_list"}) returned by \code{\link{lqr}}, \code{\link{best.lqr}}, \code{\link{Log.lqr}}, \code{\link{Log.best.lqr}}, and \code{\link{cens.lqr}}.
+Standard S3 extractor, summary, information-criterion, and prediction methods for fitted objects of class \code{"lqr"} (and multi-quantile \code{"lqr_list"}) returned by \code{\link{lqr}}, \code{\link{best.lqr}}, \code{\link{logit.lqr}} (\code{Log.lqr}), \code{\link{logit.best.lqr}} (\code{Log.best.lqr}), and \code{\link{cens.lqr}}.
 }
 \usage{
 \method{print}{lqr}(x, digits = 4, ...)
@@ -33,7 +33,7 @@ Standard S3 extractor, summary, information-criterion, and prediction methods fo
   \item{digits}{number of digits to print.}
   \item{scale}{unused; included for consistency with \code{\link[stats]{extractAIC}}.}
   \item{k}{numeric penalty per parameter (default \code{2} for AIC).}
-  \item{newdata}{optional data frame for out-of-sample predictions. When omitted, fitted values are returned. For \code{\link{Log.lqr}} and \code{\link{Log.best.lqr}} objects, predictions are automatically transformed back to the bounded interval \eqn{(a, b)}.}
+  \item{newdata}{optional data frame for out-of-sample predictions. When omitted, fitted values are returned. For \code{\link{logit.lqr}} and \code{\link{logit.best.lqr}} objects, predictions are automatically transformed back to the bounded interval \eqn{(a, b)}.}
   \item{...}{additional arguments (currently unused).}
 }
 \value{
@@ -42,4 +42,4 @@ Standard S3 extractor, summary, information-criterion, and prediction methods fo
 \note{
 Fitted objects carry class \code{c("lqr", "qr")} (or \code{c("lqr_list", "lqr", "qr")}) to preserve backward compatibility with \code{inherits(fit, "qr")} without colliding with \code{\link[base]{qr}} matrix decompositions.
 }
-\seealso{\code{\link{lqr}}, \code{\link{best.lqr}}, \code{\link{Log.lqr}}, \code{\link{Log.best.lqr}}, \code{\link{cens.lqr}}}
+\seealso{\code{\link{lqr}}, \code{\link{best.lqr}}, \code{\link{logit.lqr}}, \code{\link{logit.best.lqr}}, \code{\link{cens.lqr}}}
