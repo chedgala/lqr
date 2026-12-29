@@ -1,0 +1,8 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.RData$
+^\.Rhistory$
+^CRAN-SUBMISSION$
+^cran-comments\.md$
+^reports$
+^README\.md$

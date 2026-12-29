@@ -1,0 +1,29 @@
+export(cens.lqr, Log.lqr, Log.best.lqr, lqr, best.lqr,
+       dtrunc, dSKD, ptrunc, pSKD, qtrunc, qSKD, rtrunc, rSKD,
+       extrunc, vartrunc, Egig)
+
+S3method(print, lqr)
+S3method(summary, lqr)
+S3method(coef, lqr)
+S3method(fitted, lqr)
+S3method(residuals, lqr)
+S3method(logLik, lqr)
+S3method(AIC, lqr)
+S3method(BIC, lqr)
+S3method(extractAIC, lqr)
+S3method(nobs, lqr)
+S3method(predict, lqr)
+
+importFrom(MASS, ginv)
+importFrom(spatstat.univar, ewcdf)
+importFrom(numDeriv, grad)
+importFrom(MomTrunc, pmvnormt, onlymeanTMD, meanvarTMD)
+importFrom(quantreg, rq)
+importFrom(graphics, abline, axis, hist, lines, par, plot,
+           plot.new, points, polygon, title)
+importFrom(stats, AIC, BIC, coef, dbeta, delete.response, dnorm, extractAIC,
+           fitted, formula, integrate, logLik, median, model.frame,
+           model.matrix, model.response, na.omit, nobs, optim, optimize,
+           pgamma, pnorm, ppoints, predict, pt, qexp, qnorm, qt, quantile,
+           rbeta, residuals, rexp, rgamma, rnorm, rt, runif, smooth.spline,
+           terms, uniroot)

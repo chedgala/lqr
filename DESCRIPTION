@@ -1,0 +1,35 @@
+Package: lqr
+Type: Package
+Title: Robust Linear Quantile Regression
+Version: 5.3
+Date: 2026-12-29
+Authors@R: c(
+    person(given = c("Christian", "E."), family = "Galarza",
+           role = c("aut", "cre"), email = "cgalarza88@gmail.com"),
+    person(given = "Luis", family = "Benites",
+           role = "aut", email = "lbenitess@pucp.edu.pe"),
+    person(given = "Marcelo", family = "Bourguignon",
+           role = "aut", email = "m.p.bourguignon@gmail.com"),
+    person(given = c("Victor", "H."), family = "Lachos",
+           role = "aut", email = "hlachos@uconn.edu")
+  )
+Maintainer: Christian E. Galarza <cgalarza88@gmail.com>
+URL: https://github.com/chedgala/lqr
+BugReports: https://github.com/chedgala/lqr/issues
+Imports: graphics, stats, spatstat.univar, numDeriv, MomTrunc,
+    quantreg, MASS
+Suggests: ald, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Description: It fits a robust linear quantile regression model using a new
+    family of zero-quantile distributions for the error term. Missing values
+    and censored observations can be handled as well. This family of
+    distribution includes skewed versions of the Normal, Student's t, Laplace,
+    Slash and Contaminated Normal distribution. It also performs logistic
+    quantile regression for bounded responses as shown in Galarza et al.
+    (2020) <doi:10.1007/s13571-020-00231-0> and censored skew-t quantile
+    regression as in Galarza et al. (2021) <doi:10.1002/sta4.379>. It
+    provides estimates and full inference, as well as envelope plots for
+    assessing the fit and confidence bands when several quantiles are
+    provided simultaneously.
+License: GPL (>= 2)
+NeedsCompilation: no
